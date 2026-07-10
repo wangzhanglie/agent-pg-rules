@@ -1,0 +1,6 @@
+# 运行时目录忽略
+/execution/.sandbox/
+/feedback/logs/*
+!/feedback/logs/.gitkeep
+/feedback/reports/*
+!/feedback/reports/.gitkeep
