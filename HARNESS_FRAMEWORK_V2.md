@@ -1,4 +1,4 @@
-# HARNESS 交付与验收闭环流程 (V2.0)
+# HARNESS 交付与验收闭环流程 (V2.1)
 
 本流程为 OPC 产品开发与生产交付的最高准则，任何变更必须严格闭环。
 
@@ -22,3 +22,8 @@
 
 ## 7. Subagent 全量交付验证 (Subagent-Verification)
 各子 Agent (Env Watcher, Logic Assertor, Visual Auditor, Security Guard) 签署验收契约，汇总 `DELIVERY_REPORT.md`。
+
+## 8. 公网真机验收步骤 (Public-Facing Audit) [V2.1 新增]
+- **强制规定**：本地验收通过后，必须在公网通过 `curl` 探测真实 Response Header 和 Body，排查强制跳转脚本。
+- **验收门槛**：除非公网 URL 的 Response 不含强制跳转逻辑且返回正确鉴权状态，否则严禁报告“修复完成”。
+- **历史栈验证**：验证所有页面跳转均通过 `next/router` 管理，确保浏览器历史栈正常工作，返回上一页功能可用。
